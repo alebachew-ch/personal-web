@@ -24,13 +24,13 @@ export function MediaFrame({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#111114] ${aspectClass} ${className}`}
+      className={`relative overflow-hidden bg-[#0d1e3a] ${aspectClass} ${className}`}
     >
       {hasError ? (
-        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#17171b] via-[#111114] to-[#09090b] p-6 text-center">
-          <ImageOff className="h-5 w-5 text-[#8e8e9a]" aria-hidden="true" />
+        <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#12284d] via-[#0d1e3a] to-[#071226] p-6 text-center">
+          <ImageOff className="h-5 w-5 text-[#8fa6c9]" aria-hidden="true" />
           {fallbackTitle ? (
-            <span className="font-display text-sm font-medium text-[#a8a8b3]">
+            <span className="font-display text-sm font-medium text-[#b7c6de]">
               {fallbackTitle}
             </span>
           ) : null}

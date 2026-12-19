@@ -1,60 +1,86 @@
-export type ProjectCategory = 'All' | 'Full-Stack' | 'Design Systems' | 'Open Source';
+export type ProjectCategory = 'All' | 'Enterprise' | 'Academic & Innovation' | 'In Progress';
 
-export interface ProjectMetric {
+export interface ProjectLink {
   label: string;
-  value: string;
+  url: string;
 }
 
 export interface Project {
   id: string;
   title: string;
-  tagline: string;
+  organization: string;
   summary: string;
-  category: Exclude<ProjectCategory, 'All'>;
-  year: string;
+  category: 'Enterprise' | 'Academic & Innovation';
+  status: string;
+  inProgress?: boolean;
+  period: string;
   role: string;
-  image: string;
-  imageAlt: string;
+  image?: string;
+  imageAlt?: string;
   featured?: boolean;
-  stack: string[];
-  overview: string;
   highlights: string[];
-  metrics: ProjectMetric[];
-  liveUrl?: string;
-  repoUrl?: string;
+  links?: ProjectLink[];
 }
 
-export type PostCategory = 'All' | 'Engineering' | 'Design' | 'Performance';
+export type PublicationCategory =
+  | 'All'
+  | 'Journal Articles'
+  | 'Books & Chapters'
+  | 'Conferences'
+  | 'Research Grants';
 
-export interface ArticleBlock {
-  type: 'paragraph' | 'heading' | 'quote' | 'code' | 'list';
-  content: string;
-  language?: string;
-  items?: string[];
-}
-
-export interface BlogPost {
+export interface Publication {
   id: string;
-  slug: string;
   title: string;
-  excerpt: string;
-  date: string;
-  isoDate: string;
-  readTime: string;
-  category: Exclude<PostCategory, 'All'>;
-  blocks: ArticleBlock[];
+  authors: string;
+  year: string;
+  venue: string;
+  category: Exclude<PublicationCategory, 'All'>;
+  details?: string;
+  status?: string;
+  doiUrl?: string;
+  citation: string;
+}
+
+export interface ThesisItem {
+  type: 'Supervised' | 'Examined';
+  title: string;
+  student: string;
+  institution: string;
+  year: string;
 }
 
 export interface ExperienceItem {
-  index: string;
   period: string;
   role: string;
   organization: string;
-  summary: string;
+  location: string;
+  sector?: string;
+  highlights?: string[];
+  websiteUrl?: string;
 }
 
-export interface CapabilityItem {
-  index: string;
-  title: string;
-  description: string;
+export interface LeadershipItem {
+  period: string;
+  role: string;
+  organization: string;
+}
+
+export interface EducationItem {
+  period: string;
+  degree: string;
+  institution: string;
+  location: string;
+  thesisOrProject: string;
+  websiteUrl?: string;
+}
+
+export interface LanguageProficiency {
+  language: string;
+  note?: string;
+  listening: string;
+  reading: string;
+  spokenProduction: string;
+  spokenInteraction: string;
+  writing: string;
 }

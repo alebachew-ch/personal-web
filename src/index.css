@@ -6,16 +6,18 @@
   --font-serif: "Fraunces", ui-serif, Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-canvas: #09090b;
-  --color-surface: #111114;
-  --color-surface-elevated: #17171b;
-  --color-hairline: #232329;
-  --color-hairline-strong: #32323b;
-  --color-ink: #f4f4f5;
-  --color-ink-secondary: #a8a8b3;
-  --color-ink-muted: #8e8e9a;
-  --color-accent: #e5a93b;
-  --color-accent-hover: #f0b954;
+  --color-canvas: #071226;
+  --color-canvas-deep: #050d1c;
+  --color-surface: #0d1e3a;
+  --color-surface-elevated: #12284d;
+  --color-hairline: #1e3a63;
+  --color-hairline-strong: #2d5187;
+  --color-royal: #1b4e9b;
+  --color-ink: #f3f6fb;
+  --color-ink-secondary: #b7c6de;
+  --color-ink-muted: #8fa6c9;
+  --color-accent: #e2b13c;
+  --color-accent-hover: #f0c454;
 }
 
 @layer base {

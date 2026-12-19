@@ -1,181 +1,189 @@
-import type { BlogPost } from '../types/portfolio';
+import type { Publication } from '../types/portfolio';
 
-export const POSTS: BlogPost[] = [
+export const PUBLICATIONS: Publication[] = [
   {
-    id: 'calm-dark-surfaces',
-    slug: 'designing-calm-dark-surfaces',
-    title: 'Designing calm dark surfaces without neon clichés',
-    excerpt:
-      'How subtle luminance steps, hairline borders, and warm optical compensation replace harsh pure-black contrast.',
-    date: 'Dec 2026',
-    isoDate: '2026-12-08',
-    readTime: '6 min read',
-    category: 'Design',
-    blocks: [
-      {
-        type: 'paragraph',
-        content:
-          'Most dark interfaces fail for the same reason: they invert a white layout, drop pure black behind bright white text, and compensate for the flat result with glowing colored borders. Over ten minutes of reading, that contrast causes real eye fatigue.',
-      },
-      {
-        type: 'heading',
-        content: 'Build depth with small luminance deltas',
-      },
-      {
-        type: 'paragraph',
-        content:
-          'Instead of #000000, begin with a near-black neutral like #09090B and step structural containers up by only a few percentage points (#111114, #17171B). Separate layers with a crisp 1px hairline border or a restrained tone shift—never both heavy shadows and thick borders at once.',
-      },
-      {
-        type: 'code',
-        language: 'css',
-        content: `@theme {
-  --color-canvas: #09090b;
-  --color-surface: #111114;
-  --color-hairline: #232329;
-  --color-ink: #f4f4f5;
-  --color-ink-secondary: #a8a8b3;
-}`,
-      },
-      {
-        type: 'heading',
-        content: 'Compensate optically for light text',
-      },
-      {
-        type: 'paragraph',
-        content:
-          'Light glyphs glow slightly against dark backgrounds, making tight letter-spacing feel cramped and ultra-thin weights look spindly. Adding a trace of positive tracking (+0.005em) and capping muted metadata at a readable #8E8E9A keeps every line effortless to scan.',
-      },
-      {
-        type: 'quote',
-        content:
-          'Good dark mode does not announce itself with bright accents. It recedes quietly so the content carries the room.',
-      },
-    ],
+    id: 'ensemble-intrusion-chapter',
+    title: 'An Ensemble Method for Supervised Learning for Intrusion Detection and Network Forensics',
+    authors: 'Chiche, A., & Kadi, H.',
+    year: '2024',
+    venue: 'The Role of Cybersecurity in the Industry 5.0 Era · IntechOpen',
+    category: 'Books & Chapters',
+    details: 'Book chapter edited by Christos Kalloniatis, Pages 1–19. Listed as 2024 (Europass CV) / 2025 (Latest CV).',
+    doiUrl: 'https://doi.org/10.5772/intechopen.110828',
+    citation:
+      'Chiche, A., & Kadi, H. (2024/2025). An Ensemble Method for Supervised Learning for Intrusion Detection and Network Forensics. In C. Kalloniatis (Ed.), The Role of Cybersecurity in the Industry 5.0 Era (pp. 1–19). IntechOpen. https://doi.org/10.5772/intechopen.110828',
   },
   {
-    id: 'zero-drama-vercel-deploys',
-    slug: 'structuring-nextjs-for-calm-deploys',
-    title: 'Structuring web apps for predictable Vercel deployments',
-    excerpt:
-      'Practical repository conventions that keep server boundaries explicit, preview environments fast, and rollbacks boring.',
-    date: 'Nov 2026',
-    isoDate: '2026-11-19',
-    readTime: '5 min read',
-    category: 'Engineering',
-    blocks: [
-      {
-        type: 'paragraph',
-        content:
-          'Fast deployment platforms remove infrastructure friction, yet projects still bog down when data fetching, UI components, and validation logic bleed into the same files. A clean folder boundary pays dividends the moment a second contributor opens the repo.',
-      },
-      {
-        type: 'heading',
-        content: 'Keep components pure and data centralized',
-      },
-      {
-        type: 'paragraph',
-        content:
-          'Isolate copy, metadata, and content arrays inside a typed data layer. Keep interactive UI state local to small client components, and push validation schemas into shared utilities so both client feedback and API handlers enforce the exact same rules.',
-      },
-      {
-        type: 'list',
-        content: 'Core deployment checklist',
-        items: [
-          'Run strict TypeScript checks and production builds on every pull request.',
-          'Pin external font loading and provide explicit aspect ratios for every media frame.',
-          'Verify environment variables exist in preview and production scopes before shipping.',
-          'Keep third-party client scripts minimal and measure initial JavaScript weight.',
-        ],
-      },
-      {
-        type: 'paragraph',
-        content:
-          'When each piece has a clear contract, shipping a change feels calm: push a branch to GitHub, review the preview URL on mobile and desktop, and merge with confidence.',
-      },
-    ],
+    id: 'pos-systematic-review-2022',
+    title: 'Part of speech tagging: a systematic review of deep learning and machine learning approaches',
+    authors: 'Chiche, A., & Yitagesu, B.',
+    year: '2022',
+    venue: 'Journal of Big Data, 9(1), 1–25',
+    category: 'Journal Articles',
+    doiUrl: 'https://doi.org/10.1186/s40537-022-00561-y',
+    citation:
+      'Chiche, A., & Yitagesu, B. (2022). Part of speech tagging: a systematic review of deep learning and machine learning approaches. Journal of Big Data, 9(1), 1–25. https://doi.org/10.1186/s40537-022-00561-y',
   },
   {
-    id: 'sub-50ms-filtering',
-    slug: 'instant-client-filtering-patterns',
-    title: 'Why local filtering beats over-engineered pagination for portfolios',
-    excerpt:
-      'Keeping small editorial catalogs crisp with memoized client filtering, accessible tab states, and zero layout jump.',
-    date: 'Oct 2026',
-    isoDate: '2026-10-27',
-    readTime: '4 min read',
-    category: 'Performance',
-    blocks: [
-      {
-        type: 'paragraph',
-        content:
-          'Developers often reach for network-backed pagination on collections containing fewer than fifty records. Every category click introduces a loading flicker, breaks browser back expectations, and hides good work behind unnecessary round trips.',
-      },
-      {
-        type: 'heading',
-        content: 'Measure the actual payload first',
-      },
-      {
-        type: 'paragraph',
-        content:
-          'Thirty project summaries and blog excerpts serialize to roughly 12 kilobytes before compression. Sending that lightweight index once means every category switch and search keystroke settles inside a single animation frame.',
-      },
-      {
-        type: 'code',
-        language: 'ts',
-        content: `const visiblePosts = useMemo(() => {
-  const normalized = query.trim().toLowerCase();
-  return posts.filter((post) => {
-    const matchesCategory = activeCategory === 'All' || post.category === activeCategory;
-    const matchesQuery =
-      !normalized ||
-      post.title.toLowerCase().includes(normalized) ||
-      post.excerpt.toLowerCase().includes(normalized);
-    return matchesCategory && matchesQuery;
-  });
-}, [posts, activeCategory, query]);`,
-      },
-      {
-        type: 'paragraph',
-        content:
-          'Defer heavy media and long-form article markdown until the user explicitly opens a project case study or essay. You get instant navigation while keeping initial page weight feather-light.',
-      },
-    ],
+    id: 'scalable-ids-2021',
+    title: 'Towards a scalable and adaptive learning approach for network intrusion detection',
+    authors: 'Chiche, A., & Meshesha, M.',
+    year: '2021',
+    venue: 'Journal of Computer Networks and Communications, Article ID 8845540',
+    category: 'Journal Articles',
+    doiUrl: 'https://doi.org/10.1155/2021/8845540',
+    citation:
+      'Chiche, A., & Meshesha, M. (2021). Towards a scalable and adaptive learning approach for network intrusion detection. Journal of Computer Networks and Communications, 2021, Article ID 8845540. https://doi.org/10.1155/2021/8845540',
   },
   {
-    id: 'typography-as-layout',
-    slug: 'typography-carries-minimal-layout',
-    title: 'Letting typography carry a minimal layout',
-    excerpt:
-      'Pairing geometric sans headings with quiet body prose, tabular numerals, and balanced headlines instead of decorative boxes.',
-    date: 'Sep 2026',
-    isoDate: '2026-09-14',
-    readTime: '5 min read',
-    category: 'Design',
-    blocks: [
-      {
-        type: 'paragraph',
-        content:
-          'Whenever a layout feels empty, the temptation is to draw another card border or scatter rounded badges across the page. Most of the time, the real missing ingredient is clear typographic hierarchy.',
-      },
-      {
-        type: 'heading',
-        content: 'Three deliberate adjustments that replace clutter',
-      },
-      {
-        type: 'list',
-        content: 'High-leverage typographic habits',
-        items: [
-          'Use text-wrap: balance on headlines to eliminate lonely single-word trailing lines.',
-          'Render dates, years, and metrics with tabular numerals so columns align cleanly.',
-          'Replace pill-wrapped metadata tags with unboxed prose separated by quiet typographic dots.',
-        ],
-      },
-      {
-        type: 'quote',
-        content:
-          'When proportion, rhythm, and contrast are tuned properly, whitespace becomes an active structural element rather than empty space.',
-      },
-    ],
+    id: 'hmm-shekknoono-2021',
+    title: 'A Hidden Markov Model-based Part of Speech Tagger for Shekki’noono',
+    authors: 'Chiche, A., Kadi, H., & Bekele, T.',
+    year: '2021',
+    venue: 'International Journal of Computing, 20(4), 587–595',
+    category: 'Journal Articles',
+    doiUrl: 'https://doi.org/10.47839/ijc.20.4.2448',
+    citation:
+      'Chiche, A., Kadi, H., & Bekele, T. (2021). A Hidden Markov Model-based Part of Speech Tagger for Shekki’noono. International Journal of Computing, 20(4), 587–595. https://doi.org/10.47839/ijc.20.4.2448',
+  },
+  {
+    id: 'ml-expert-ids-2020',
+    title: 'Towards a Machine Learning Oriented Expert System for Intrusion Detection Model',
+    authors: 'Chiche, A.',
+    year: '2020',
+    venue: 'Journal of Network Security, 8(3), 24–30',
+    category: 'Journal Articles',
+    citation:
+      'Chiche, A. (2020). Towards a Machine Learning Oriented Expert System for Intrusion Detection Model. Journal of Network Security, 8(3), 24–30.',
+  },
+  {
+    id: 'crop-yield-dss-2019',
+    title: 'Hybrid Decision Support System Framework for Crop Yield Prediction and Recommendation',
+    authors: 'Chiche, A.',
+    year: '2019',
+    venue: 'International Journal of Computing, 18(2), 181–190',
+    category: 'Journal Articles',
+    doiUrl: 'https://doi.org/10.47839/ijc.18.2.1416',
+    citation:
+      'Chiche, A. (2019). Hybrid Decision Support System Framework for Crop Yield Prediction and Recommendation. International Journal of Computing, 18(2), 181–190. https://doi.org/10.47839/ijc.18.2.1416',
+  },
+  {
+    id: 'face-feature-2018',
+    title: 'Face Feature Extraction Using Polynomial Neural Network and Genetic Algorithm for Person Identification (PI) System',
+    authors: 'Chiche, A., & Thirupathi, J.',
+    year: '2018',
+    venue: 'JASC, 6(2), 971–979',
+    category: 'Journal Articles',
+    doiUrl: 'https://doi.org/10.10089/JASC.2018.V6I2.453459.15001081',
+    citation:
+      'Chiche, A., & Thirupathi, J. (2018). Face Feature Extraction Using Polynomial Neural Network and Genetic Algorithm for Person Identification (PI) System. JASC, 6(2), 971–979. https://doi.org/10.10089/JASC.2018.V6I2.453459.15001081',
+  },
+  {
+    id: 'predictive-ids-2017',
+    title: 'Constructing a Predictive Model for an Intelligent Network Intrusion Detection',
+    authors: 'Chiche, A., & Meshesha, M.',
+    year: '2017',
+    venue: 'International Journal of Computer Science and Information Security, 15(3), 392',
+    category: 'Journal Articles',
+    citation:
+      'Chiche, A., & Meshesha, M. (2017). Constructing a Predictive Model for an Intelligent Network Intrusion Detection. International Journal of Computer Science and Information Security, 15(3), 392.',
+  },
+  {
+    id: 'ids-data-mining-2017',
+    title: 'An intelligent network intrusion detection system using data mining and knowledge based system',
+    authors: 'Chiche, A., & Meshesha, M.',
+    year: '2017',
+    venue: 'Journal of Theoretical & Applied Information Technology, 95(17)',
+    category: 'Journal Articles',
+    citation:
+      'Chiche, A., & Meshesha, M. (2017). An intelligent network intrusion detection system using data mining and knowledge based system. Journal of Theoretical & Applied Information Technology, 95(17).',
+  },
+  {
+    id: 'ids-book-2017',
+    title: 'An Intelligent Network Intrusion Detection and Prevention System: The way forward to integrate data mining and knowledge-based system',
+    authors: 'Chiche, A., & Meshesha, M.',
+    year: '2017',
+    venue: 'LAP LAMBERT Academic Publishing, Germany · 144 pp.',
+    category: 'Books & Chapters',
+    details: 'ISBN: 978-6202076227',
+    citation:
+      'Chiche, A., & Meshesha, M. (2017). An Intelligent Network Intrusion Detection and Prevention System: The way forward to integrate data mining and knowledge-based system for network intrusion detection and prevention. LAP LAMBERT Academic Publishing, Germany. ISBN: 978-6202076227.',
+  },
+  {
+    id: 'conf-2019-dbu',
+    title: 'Towards a scalable and adaptive learning approach for network intrusion detection',
+    authors: 'Chiche, A.',
+    year: '2019',
+    venue: '6th Annual National Symposium on Science and Technology for Environmental Protection and Sustainable Development',
+    category: 'Conferences',
+    details: 'Debre Berhan University, Debre Berhan, Ethiopia · May 24–25, 2019',
+    citation:
+      'Chiche, A. (2019, May 24–25). Towards a scalable and adaptive learning approach for network intrusion detection. 6th Annual National Symposium on Science and Technology for Environmental Protection and Sustainable Development, Debre Berhan University, Ethiopia.',
+  },
+  {
+    id: 'conf-2017-mtu',
+    title: 'A predictive model for an intelligent network intrusion detection',
+    authors: 'Chiche, A.',
+    year: '2017',
+    venue: '4th Annual National Research Conference on Science and Technology for Environmental Protection and Sustainable Development',
+    category: 'Conferences',
+    details: 'Mizan-Tepi University, Tepi Campus, Ethiopia · Apr 24–25, 2017',
+    citation:
+      'Chiche, A. (2017, April 24–25). A predictive model for an intelligent network intrusion detection. 4th Annual National Research Conference on Science and Technology for Environmental Protection and Sustainable Development, Mizan-Tepi University, Tepi, Ethiopia.',
+  },
+  {
+    id: 'grant-ai-legal-chatbot',
+    title: 'AI-Driven Chatbot System for Enhancing Legal Service Delivery in Ethiopian Courts Using Deep Learning Techniques',
+    authors: 'University-Funded Research Grant',
+    year: 'Ongoing',
+    venue: 'University Thematic / Funded Research',
+    category: 'Research Grants',
+    status: 'Ongoing',
+    citation:
+      'AI-Driven Chatbot System for Enhancing Legal Service Delivery in Ethiopian Courts Using Deep Learning Techniques (Ongoing).',
+  },
+  {
+    id: 'grant-infosec-awareness',
+    title: 'Information Security awareness and practices among Higher Education Employees',
+    authors: 'Co-PI',
+    year: 'Completed',
+    venue: 'Debre Berhan University',
+    category: 'Research Grants',
+    status: 'Completed',
+    citation:
+      'Information Security awareness and practices among Higher Education Employees (Completed). Debre Berhan University (Co-PI).',
+  },
+  {
+    id: 'grant-soil-crop-ml',
+    title: 'Machine Learning Approaches for Predicting Soil Fertility and Crop Yield',
+    authors: 'Co-PI',
+    year: 'Completed',
+    venue: 'Debre Berhan University',
+    category: 'Research Grants',
+    status: 'Completed',
+    citation:
+      'Machine Learning Approaches for Predicting Soil Fertility and Crop Yield (Completed). Debre Berhan University (Co-PI).',
+  },
+  {
+    id: 'grant-stem-perception',
+    title: 'Perception and understanding level of teachers and students on STEM education',
+    authors: 'PI',
+    year: 'Completed',
+    venue: 'Debre Berhan University',
+    category: 'Research Grants',
+    status: 'Completed',
+    citation:
+      'Perception and understanding level of teachers and students on STEM education (Completed). Debre Berhan University (PI).',
+  },
+  {
+    id: 'grant-local-nlp',
+    title: 'Application of natural language technology for Local languages (Shekki’noono and Benc’noon)',
+    authors: 'PI',
+    year: 'Completed',
+    venue: 'Mizan-Tepi University · Thematic Research',
+    category: 'Research Grants',
+    status: 'Completed',
+    citation:
+      'Application of natural language technology for Local languages (Shekki’noono and Benc’noon). Thematic Research (Completed), Mizan-Tepi University (PI).',
   },
 ];

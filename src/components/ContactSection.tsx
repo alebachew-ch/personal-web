@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import type { FormEvent, RefObject } from 'react';
-import { AlertCircle, ArrowUpRight, Check, Copy, Send } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, Check, Copy, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
-const TOPICS = ['Project inquiry', 'Advisory & review', 'Writing / speaking', 'General hello'];
+const TOPICS = [
+  'Research collaboration',
+  'IT consulting / Product Ownership',
+  'Academic & speaking inquiry',
+  'General message',
+];
 
 interface FormState {
   name: string;
@@ -56,15 +61,15 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (value: string, key: string) => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
+      await navigator.clipboard.writeText(value);
+      setCopiedKey(key);
+      window.setTimeout(() => setCopiedKey(null), 1800);
     } catch {
-      setCopiedEmail(false);
+      setCopiedKey(null);
     }
   };
 
@@ -123,68 +128,94 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
   return (
     <section
       id="contact"
-      className="border-t border-[#232329] py-20 md:py-28"
+      className="border-t border-[#1e3a63] py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* Left column: Direct contact info */}
           <div className="flex flex-col justify-between gap-10 lg:col-span-5">
             <div className="space-y-4">
-              <h2 className="font-display text-3xl font-semibold tracking-tight text-[#f4f4f5] md:text-4xl">
-                Get in touch
+              <h2 className="font-display text-3xl font-semibold tracking-tight text-[#f3f6fb] md:text-4xl">
+                Contact
               </h2>
-              <p className="max-w-md text-sm leading-[1.7] text-[#a8a8b3] md:text-[15px]">
-                Have a product idea, engineering role, or essay you want to discuss? Send a note below or reach out directly.
+              <p className="max-w-md text-sm leading-[1.7] text-[#b7c6de] md:text-[15px]">
+                Available for research collaborations, peer-review invitations, IT business analysis, product ownership, and academic speaking.
               </p>
-              <p className="text-xs text-[#8e8e9a]">{PROFILE.responseTime}</p>
+              <p className="text-xs text-[#8fa6c9]">{PROFILE.location}</p>
             </div>
 
-            <div className="space-y-8 border-t border-[#232329] pt-8">
+            <div className="space-y-7 border-t border-[#1e3a63] pt-8">
+              <div className="space-y-3">
+                <p className="text-xs text-[#8fa6c9]">Email</p>
+                {[
+                  { key: 'primary', value: PROFILE.primaryEmail },
+                  { key: 'epsu', value: PROFILE.institutionalEmail },
+                ].map((item) => (
+                  <div key={item.key} className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={`mailto:${item.value}`}
+                      className="text-sm font-medium text-[#f3f6fb] transition-colors hover:text-[#e2b13c]"
+                    >
+                      {item.value}
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(item.value, item.key)}
+                      aria-label={`Copy ${item.value}`}
+                      className="inline-flex h-7 items-center gap-1 rounded border border-[#1e3a63] px-2 text-[11px] text-[#b7c6de] transition-colors hover:border-[#2d5187] hover:text-[#f3f6fb] cursor-pointer"
+                    >
+                      {copiedKey === item.key ? (
+                        <>
+                          <Check className="h-3 w-3 text-[#e2b13c]" aria-hidden="true" />
+                          Copied
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3 w-3" aria-hidden="true" />
+                          Copy
+                        </>
+                      )}
+                    </button>
+                  </div>
+                ))}
+              </div>
+
               <div className="space-y-2">
-                <p className="text-xs text-[#8e8e9a]">Direct email</p>
-                <div className="flex flex-wrap items-center gap-3">
+                <p className="text-xs text-[#8fa6c9]">Phone / WhatsApp</p>
+                <div className="flex flex-wrap items-center gap-4 text-sm">
                   <a
-                    href={`mailto:${PROFILE.email}`}
-                    className="font-display text-lg font-medium text-[#f4f4f5] transition-colors hover:text-[#e5a93b]"
+                    href={PROFILE.phoneHref}
+                    className="inline-flex items-center gap-1.5 font-mono tabular-nums text-[#f3f6fb] transition-colors hover:text-[#e2b13c]"
                   >
-                    {PROFILE.email}
+                    <Phone className="h-3.5 w-3.5 text-[#8fa6c9]" aria-hidden="true" />
+                    {PROFILE.phone}
                   </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#232329] px-2.5 text-xs text-[#a8a8b3] transition-colors hover:border-[#32323b] hover:text-[#f4f4f5] cursor-pointer"
+                  <a
+                    href={PROFILE.whatsappHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-[#b7c6de] transition-colors hover:text-[#e2b13c]"
                   >
-                    {copiedEmail ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-[#e5a93b]" aria-hidden="true" />
-                        Copied
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        Copy
-                      </>
-                    )}
-                  </button>
+                    WhatsApp
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </a>
                 </div>
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs text-[#8e8e9a]">Elsewhere</p>
+                <p className="text-xs text-[#8fa6c9]">Academic &amp; Professional Profiles</p>
                 <ul className="space-y-2">
-                  {PROFILE.socials.map((social) => (
-                    <li key={social.label}>
+                  {PROFILE.profiles.map((link) => (
+                    <li key={link.label}>
                       <a
-                        href={social.href}
+                        href={link.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="group inline-flex items-center gap-2 text-sm text-[#d4d4d8] transition-colors hover:text-[#e5a93b]"
+                        className="group inline-flex items-center gap-2 text-sm text-[#d7e2f2] transition-colors hover:text-[#e2b13c]"
                       >
-                        <span>{social.label}</span>
-                        <span className="text-[#8e8e9a]">· {social.handle}</span>
+                        <span>{link.label}</span>
+                        <span className="text-xs text-[#8fa6c9]">· {link.handle}</span>
                         <ArrowUpRight
-                          className="h-3.5 w-3.5 text-[#8e8e9a] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#e5a93b]"
+                          className="h-3.5 w-3.5 text-[#8fa6c9] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#e2b13c]"
                           aria-hidden="true"
                         />
                       </a>
@@ -195,29 +226,28 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
             </div>
           </div>
 
-          {/* Right column: Contact form */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#232329] bg-[#111114] p-6 md:p-9">
+            <div className="rounded-2xl border border-[#1e3a63] bg-[#0d1e3a] p-6 md:p-9">
               {receipt ? (
                 <div className="flex flex-col items-start gap-5 py-6">
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e5a93b]/40 bg-[#e5a93b]/10 text-[#e5a93b]">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e2b13c]/40 bg-[#e2b13c]/10 text-[#e2b13c]">
                     <Check className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="space-y-2">
-                    <h3 className="font-display text-2xl font-semibold text-[#f4f4f5]">
+                    <h3 className="font-display text-2xl font-semibold text-[#f3f6fb]">
                       Message received
                     </h3>
-                    <p className="max-w-md text-sm leading-relaxed text-[#a8a8b3]">
-                      Thank you, {receipt.name}. Your note has been logged and I will respond to your email shortly.
+                    <p className="max-w-md text-sm leading-relaxed text-[#b7c6de]">
+                      Thank you, {receipt.name}. Your message has been recorded for {PROFILE.fullName}.
                     </p>
-                    <p className="font-mono tabular-nums text-xs text-[#8e8e9a]">
+                    <p className="font-mono tabular-nums text-xs text-[#8fa6c9]">
                       Reference {receipt.id}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setReceipt(null)}
-                    className="inline-flex min-h-10 items-center rounded-md border border-[#32323b] px-4 py-2 text-xs font-medium text-[#f4f4f5] transition-colors hover:border-[#e5a93b] hover:text-[#e5a93b] cursor-pointer"
+                    className="inline-flex min-h-10 items-center rounded-md border border-[#2d5187] px-4 py-2 text-xs font-medium text-[#f3f6fb] transition-colors hover:border-[#e2b13c] hover:text-[#e2b13c] cursor-pointer"
                   >
                     Send another message
                   </button>
@@ -226,7 +256,7 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div className="space-y-2">
-                      <label htmlFor="contact-name" className="block text-xs font-medium text-[#d4d4d8]">
+                      <label htmlFor="contact-name" className="block text-xs font-medium text-[#d7e2f2]">
                         Name
                       </label>
                       <input
@@ -243,7 +273,7 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
                         placeholder="Your name"
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                        className="h-11 w-full rounded-md border border-[#232329] bg-[#09090b] px-3.5 text-sm text-[#f4f4f5] placeholder:text-[#71717a] transition-colors focus:border-[#e5a93b] focus:outline-none"
+                        className="h-11 w-full rounded-md border border-[#1e3a63] bg-[#071226] px-3.5 text-sm text-[#f3f6fb] placeholder:text-[#6e89b3] transition-colors focus:border-[#e2b13c] focus:outline-none"
                       />
                       {errors.name ? (
                         <p id="contact-name-error" className="flex items-center gap-1.5 text-xs text-[#fca5a5]">
@@ -254,7 +284,7 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
                     </div>
 
                     <div className="space-y-2">
-                      <label htmlFor="contact-email" className="block text-xs font-medium text-[#d4d4d8]">
+                      <label htmlFor="contact-email" className="block text-xs font-medium text-[#d7e2f2]">
                         Email
                       </label>
                       <input
@@ -270,7 +300,7 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
                         placeholder="you@example.com"
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                        className="h-11 w-full rounded-md border border-[#232329] bg-[#09090b] px-3.5 text-sm text-[#f4f4f5] placeholder:text-[#71717a] transition-colors focus:border-[#e5a93b] focus:outline-none"
+                        className="h-11 w-full rounded-md border border-[#1e3a63] bg-[#071226] px-3.5 text-sm text-[#f3f6fb] placeholder:text-[#6e89b3] transition-colors focus:border-[#e2b13c] focus:outline-none"
                       />
                       {errors.email ? (
                         <p id="contact-email-error" className="flex items-center gap-1.5 text-xs text-[#fca5a5]">
@@ -282,7 +312,7 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="contact-topic" className="block text-xs font-medium text-[#d4d4d8]">
+                    <label htmlFor="contact-topic" className="block text-xs font-medium text-[#d7e2f2]">
                       Topic
                     </label>
                     <select
@@ -290,10 +320,10 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
                       name="topic"
                       value={form.topic}
                       onChange={(event) => setForm((prev) => ({ ...prev, topic: event.target.value }))}
-                      className="h-11 w-full rounded-md border border-[#232329] bg-[#09090b] px-3.5 text-sm text-[#f4f4f5] transition-colors focus:border-[#e5a93b] focus:outline-none"
+                      className="h-11 w-full rounded-md border border-[#1e3a63] bg-[#071226] px-3.5 text-sm text-[#f3f6fb] transition-colors focus:border-[#e2b13c] focus:outline-none"
                     >
                       {TOPICS.map((topic) => (
-                        <option key={topic} value={topic} className="bg-[#09090b] text-[#f4f4f5]">
+                        <option key={topic} value={topic} className="bg-[#071226] text-[#f3f6fb]">
                           {topic}
                         </option>
                       ))}
@@ -301,7 +331,7 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
                   </div>
 
                   <div className="space-y-2">
-                    <label htmlFor="contact-message" className="block text-xs font-medium text-[#d4d4d8]">
+                    <label htmlFor="contact-message" className="block text-xs font-medium text-[#d7e2f2]">
                       Message
                     </label>
                     <textarea
@@ -313,10 +343,10 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
                         setForm((prev) => ({ ...prev, message: event.target.value }));
                         if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                       }}
-                      placeholder="Tell me a little about your project, timeline, or question..."
+                      placeholder="Write your inquiry regarding research, projects, or collaboration..."
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                      className="w-full resize-y rounded-md border border-[#232329] bg-[#09090b] px-3.5 py-3 text-sm leading-relaxed text-[#f4f4f5] placeholder:text-[#71717a] transition-colors focus:border-[#e5a93b] focus:outline-none"
+                      className="w-full resize-y rounded-md border border-[#1e3a63] bg-[#071226] px-3.5 py-3 text-sm leading-relaxed text-[#f3f6fb] placeholder:text-[#6e89b3] transition-colors focus:border-[#e2b13c] focus:outline-none"
                     />
                     {errors.message ? (
                       <p id="contact-message-error" className="flex items-center gap-1.5 text-xs text-[#fca5a5]">
@@ -340,13 +370,13 @@ export function ContactSection({ nameInputRef }: ContactSectionProps) {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#f4f4f5] px-6 py-2.5 text-sm font-semibold text-[#09090b] transition-colors duration-150 hover:bg-[#e5a93b] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#e2b13c] px-6 py-2.5 text-sm font-semibold text-[#071226] transition-colors duration-150 hover:bg-[#f0c454] disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                     >
                       <Send className="h-4 w-4" aria-hidden="true" />
                       {submitting ? 'Sending...' : 'Send message'}
                     </button>
-                    <p className="text-xs text-[#8e8e9a]">
-                      No spam, no newsletters—just a direct reply.
+                    <p className="text-xs text-[#8fa6c9]">
+                      References available upon request.
                     </p>
                   </div>
                 </form>

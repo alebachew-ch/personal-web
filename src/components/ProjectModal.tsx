@@ -33,130 +33,118 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#050505]/85 p-4 backdrop-blur-sm md:p-8"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#050d1c]/85 p-4 backdrop-blur-sm md:p-8"
       onClick={onClose}
     >
       <div
-        className="animate-modal-enter relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[#232329] bg-[#111114]"
+        className="animate-modal-enter relative flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#1e3a63] bg-[#0d1e3a]"
         onClick={(event) => event.stopPropagation()}
       >
-        {/* Top bar */}
-        <div className="flex items-center justify-between gap-4 border-b border-[#232329] px-6 py-4">
-          <div className="flex items-center gap-2 text-xs text-[#8e8e9a] tabular-nums truncate">
+        <div className="flex items-center justify-between gap-4 border-b border-[#1e3a63] px-6 py-4">
+          <div className="flex items-center gap-2 text-xs text-[#8fa6c9] tabular-nums truncate">
             <span>{project.category}</span>
             <span aria-hidden="true">·</span>
-            <span>{project.year}</span>
+            <span>{project.status}</span>
             <span aria-hidden="true">·</span>
-            <span className="truncate">{project.role}</span>
+            <span className="truncate">{project.period}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close case study"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#232329] text-[#a8a8b3] transition-colors hover:border-[#32323b] hover:text-[#f4f4f5] cursor-pointer"
+            aria-label="Close project details"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#1e3a63] text-[#b7c6de] transition-colors hover:border-[#2d5187] hover:text-[#f3f6fb] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Scrollable body */}
         <div className="overflow-y-auto">
-          <MediaFrame
-            src={project.image}
-            alt={project.imageAlt}
-            aspectClass="aspect-[16/9]"
-            fallbackTitle={project.title}
-            eager
-          />
+          {project.image ? (
+            <MediaFrame
+              src={project.image}
+              alt={project.imageAlt || project.title}
+              aspectClass="aspect-[16/9]"
+              fallbackTitle={project.title}
+              eager
+            />
+          ) : null}
 
           <div className="space-y-8 p-6 md:p-10">
             <div className="space-y-3">
+              <p className="text-xs text-[#e2b13c]">{project.organization}</p>
               <h2
                 id="project-modal-title"
-                className="font-display text-2xl font-semibold tracking-tight text-[#f4f4f5] md:text-4xl"
+                className="font-display text-2xl font-semibold tracking-tight text-[#f3f6fb] md:text-3xl"
               >
                 {project.title}
               </h2>
-              <p className="text-base text-[#a8a8b3]">{project.tagline}</p>
-            </div>
-
-            {/* Key outcomes row */}
-            <div className="grid grid-cols-3 gap-6 border-y border-[#232329] py-6">
-              {project.metrics.map((metric) => (
-                <div key={metric.label} className="space-y-1">
-                  <p className="font-display tabular-nums text-xl font-semibold text-[#f4f4f5] md:text-2xl">
-                    {metric.value}
-                  </p>
-                  <p className="text-xs text-[#8e8e9a]">{metric.label}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="font-display text-lg font-semibold text-[#f4f4f5]">
-                Overview
-              </h3>
-              <p className="max-w-[68ch] text-sm leading-[1.7] text-[#a8a8b3] md:text-[15px]">
-                {project.overview}
+              <p className="text-sm leading-relaxed text-[#b7c6de] md:text-base">
+                {project.summary}
               </p>
             </div>
 
+            <div className="grid grid-cols-1 gap-4 border-y border-[#1e3a63] py-5 sm:grid-cols-3">
+              <div className="space-y-1">
+                <p className="text-xs text-[#8fa6c9]">Role</p>
+                <p className="text-sm text-[#f3f6fb]">{project.role}</p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-xs text-[#8fa6c9]">Status</p>
+                <p className="text-sm text-[#f3f6fb]">{project.status}</p>
+              </div>
+              <div className="space-y-1">
+                <p className="text-xs text-[#8fa6c9]">Timeline</p>
+                <p className="font-mono tabular-nums text-sm text-[#f3f6fb]">{project.period}</p>
+              </div>
+            </div>
+
             <div className="space-y-4">
-              <h3 className="font-display text-lg font-semibold text-[#f4f4f5]">
-                Engineering highlights
+              <h3 className="font-display text-lg font-semibold text-[#f3f6fb]">
+                Key responsibilities &amp; outcomes
               </h3>
               <ul className="space-y-3">
                 {project.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex gap-3 text-sm leading-relaxed text-[#a8a8b3] md:text-[15px]"
+                    className="flex gap-3 text-sm leading-relaxed text-[#b7c6de] md:text-[15px]"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#e5a93b]" aria-hidden="true" />
+                    <span
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#e2b13c]"
+                      aria-hidden="true"
+                    />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="space-y-2 border-t border-[#232329] pt-6">
-              <h3 className="text-xs font-medium text-[#8e8e9a]">Technology</h3>
-              <p className="text-sm text-[#d4d4d8]">{project.stack.join(' · ')}</p>
-            </div>
-
-            {/* Action links */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              {project.liveUrl ? (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-[#f4f4f5] px-4 py-2 text-xs font-semibold text-[#09090b] transition-colors hover:bg-[#e5a93b]"
-                >
-                  Visit live site
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              ) : null}
-              {project.repoUrl ? (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-[#32323b] px-4 py-2 text-xs font-medium text-[#f4f4f5] transition-colors hover:border-[#e5a93b] hover:text-[#e5a93b]"
-                >
-                  View source on GitHub
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              ) : null}
-            </div>
+            {project.links && project.links.length > 0 ? (
+              <div className="space-y-3 border-t border-[#1e3a63] pt-6">
+                <p className="text-xs text-[#8fa6c9]">Referenced live platforms</p>
+                <div className="flex flex-wrap items-center gap-3">
+                  {project.links.map((link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-[#2d5187] px-3.5 py-2 text-xs font-medium text-[#f3f6fb] transition-colors hover:border-[#e2b13c] hover:text-[#e2b13c]"
+                    >
+                      {link.label}
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
 
-        {/* Footer navigation */}
-        <div className="flex items-center justify-between border-t border-[#232329] bg-[#0e0e11] px-6 py-3.5">
+        <div className="flex items-center justify-between border-t border-[#1e3a63] bg-[#09172e] px-6 py-3.5">
           <button
             type="button"
             onClick={onPrev}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#a8a8b3] transition-colors hover:text-[#f4f4f5] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#b7c6de] transition-colors hover:text-[#f3f6fb] cursor-pointer"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Previous project
@@ -164,7 +152,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
           <button
             type="button"
             onClick={onNext}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#a8a8b3] transition-colors hover:text-[#f4f4f5] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#b7c6de] transition-colors hover:text-[#f3f6fb] cursor-pointer"
           >
             Next project
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

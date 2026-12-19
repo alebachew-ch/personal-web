@@ -9,12 +9,12 @@ import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { PROJECTS } from './data/projects';
-import { POSTS } from './data/posts';
-import type { BlogPost, Project } from './types/portfolio';
+import { PUBLICATIONS } from './data/posts';
+import type { Project, Publication } from './types/portfolio';
 
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
+  const [selectedPublication, setSelectedPublication] = useState<Publication | null>(null);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
 
   const handleContactClick = useCallback(() => {
@@ -35,18 +35,18 @@ export default function App() {
     [selectedProject],
   );
 
-  const nextPost = useMemo(() => {
-    if (!selectedPost) return null;
-    const currentIndex = POSTS.findIndex((post) => post.id === selectedPost.id);
-    if (currentIndex === -1 || POSTS.length < 2) return null;
-    return POSTS[(currentIndex + 1) % POSTS.length];
-  }, [selectedPost]);
+  const nextPublication = useMemo(() => {
+    if (!selectedPublication) return null;
+    const currentIndex = PUBLICATIONS.findIndex((pub) => pub.id === selectedPublication.id);
+    if (currentIndex === -1 || PUBLICATIONS.length < 2) return null;
+    return PUBLICATIONS[(currentIndex + 1) % PUBLICATIONS.length];
+  }, [selectedPublication]);
 
   return (
-    <div className="min-h-screen bg-[#09090b] text-[#f4f4f5]">
+    <div className="min-h-screen bg-[#071226] text-[#f3f6fb]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#f4f4f5] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#09090b]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#e2b13c] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#071226]"
       >
         Skip to content
       </a>
@@ -56,7 +56,7 @@ export default function App() {
       <main id="main-content">
         <Hero />
         <PortfolioSection onSelectProject={setSelectedProject} />
-        <BlogSection onSelectPost={setSelectedPost} />
+        <BlogSection onSelectPublication={setSelectedPublication} />
         <AboutSection />
         <ContactSection nameInputRef={nameInputRef} />
       </main>
@@ -72,12 +72,12 @@ export default function App() {
         />
       ) : null}
 
-      {selectedPost ? (
+      {selectedPublication ? (
         <ArticleModal
-          post={selectedPost}
-          nextPost={nextPost}
-          onClose={() => setSelectedPost(null)}
-          onSelectPost={(post) => setSelectedPost(post)}
+          publication={selectedPublication}
+          nextPublication={nextPublication}
+          onClose={() => setSelectedPublication(null)}
+          onSelectPublication={(pub) => setSelectedPublication(pub)}
         />
       ) : null}
     </div>
