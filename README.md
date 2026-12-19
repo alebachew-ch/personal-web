@@ -1,11 +1,29 @@
-<div align="center">
+# Alebachew — Portfolio & Journal
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+A minimal, dark-themed personal website featuring a filterable portfolio with case-study lightboxes, a technical journal with an article reader, an editorial bio/experience section, and a validated contact form.
 
-  <h1>Built with AI Studio</h2>
+## Structure
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- `src/data/` — Profile, portfolio projects, and blog essays (edit here to personalize)
+- `src/components/` — Modular React & Tailwind CSS components (`Navbar`, `Hero`, `PortfolioSection`, `ProjectModal`, `BlogSection`, `ArticleModal`, `AboutSection`, `ContactSection`, `Footer`, `MediaFrame`)
+- `src/types/portfolio.ts` — Shared TypeScript interfaces
+- `server.ts` — Express server serving the Vite app and handling `POST /api/contact`
+- `vercel.json` — Ready for deployment on Vercel
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Scripts
 
-</div>
+```bash
+npm install
+npm run dev      # Local development server on port 3000
+npm run build    # Production build
+npm run lint     # TypeScript type checking
+```
+
+## Adapting for Next.js (App Router) on Vercel
+
+Each component in `src/components/` is self-contained and styled solely with Tailwind CSS v4. To move into a Next.js App Router project:
+
+1. Copy `src/components/`, `src/data/`, `src/types/`, and `src/index.css` (`app/globals.css`).
+2. Add `'use client';` to interactive components (`Navbar`, `PortfolioSection`, `ProjectModal`, `BlogSection`, `ArticleModal`, `ContactSection`).
+3. Move the `POST /api/contact` validation handler from `server.ts` into `app/api/contact/route.ts`.
+4. Push the repository to GitHub and import it in Vercel for automatic deployments.

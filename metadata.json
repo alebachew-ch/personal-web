@@ -1,0 +1,6 @@
+{
+  "name": "Alebachew — Portfolio & Journal",
+  "description": "A minimal, dark-themed personal website featuring selected engineering projects, technical essays, and a contact form.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
